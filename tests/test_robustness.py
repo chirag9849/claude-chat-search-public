@@ -241,7 +241,8 @@ def test_windows_paths_on_any_os(tmp_path):
         A([{"type": "tool_use", "name": "Edit", "input": {"file_path": cwd + "\\models\\Northwind DCF.xlsx"}}], cwd=cwd)])
     conv = claude_code.parse_session("w", [p])
     assert conv.project == "dcf tool (main)"
-    assert conv.resume_cmd == f'cd "{cwd}" && claude --resume w'
+    assert conv.resume_cmd == (f'cmd: cd /d "{cwd}" && claude --resume w\n'
+                               f"PowerShell: Set-Location -LiteralPath '{cwd}'; claude --resume w")
     assert [(f.name, f.kind) for f in conv.files] == [("Northwind DCF.xlsx", "edited")]
 
 

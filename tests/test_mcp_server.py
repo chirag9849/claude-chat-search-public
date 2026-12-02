@@ -86,7 +86,12 @@ def test_search_chats_files_and_filters(mcp):
     out = mcp.search_chats("file:investor_deck")
     assert "Refactor the pitch deck generator" in out
     assert "investor_deck.pptx (created)" in out
-    assert "resume: cd /home/u/deckgen && claude --resume sess-42" in out
+    # The stored line is made again from the folder: POSIX quoting here, cmd and PowerShell lines on Windows.
+    if os.name == "nt":
+        assert 'resume (cmd): cd /d "/home/u/deckgen" && claude --resume sess-42' in out
+        assert "resume (PowerShell): Set-Location -LiteralPath '/home/u/deckgen'; claude --resume sess-42" in out
+    else:
+        assert "resume: cd /home/u/deckgen && claude --resume sess-42" in out
     assert "project: deckgen" in out
 
     assert "Fintech" not in mcp.search_chats("deck dcf cash", source="code")

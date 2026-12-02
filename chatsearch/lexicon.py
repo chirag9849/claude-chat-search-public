@@ -133,10 +133,13 @@ def doc_freq(store: Store, stem: str) -> int:
 
 
 _WORDLIKE = re.compile(r"^[^\W\d_]{3,24}$")
+# A word said once is still a word the owner may remember ("that chat where Claude mentioned
+# the thermistor"), so typo corrections may lead to words seen in a single message.
+MIN_DOC = 1
 
 
 def message_terms(store: Store, first: str) -> List[Tuple[str, int]]:
-    """[(token, messages)] for index tokens starting with `first`, words only, seen in 2+ messages."""
+    """[(token, messages)] for index tokens starting with `first`, words only, seen in MIN_DOC+ messages."""
     key = ("msg", first) + _version(store)
     with _lock:
         hit = _cache.get(key)
@@ -144,14 +147,49 @@ def message_terms(store: Store, first: str) -> List[Tuple[str, int]]:
         return hit  # type: ignore[return-value]
     _ensure_vocab_view(store)
     upper = first[:-1] + chr(ord(first[-1]) + 1)
-    rows = store.db.execute("SELECT term, doc FROM temp.messages_vocab WHERE term >= ? AND term < ? AND doc >= 2",
-                            (first, upper)).fetchall()
+    rows = store.db.execute("SELECT term, doc FROM temp.messages_vocab WHERE term >= ? AND term < ? AND doc >= ?",
+                            (first, upper, MIN_DOC)).fetchall()
     out = [(r[0], int(r[1])) for r in rows if _WORDLIKE.match(r[0])]
     with _lock:
         for k in [k for k in _cache if k[0] == "msg" and k[2:] != key[2:]]:
             del _cache[k]
         _cache[key] = out
     return out
+
+
+# Joined names: the index keeps "fetchFreightLedger" or "buildreport" as one token, so a query for a part
+# of it ("FreightLedger") matches nothing. Words this long that the chats use are kept in a cached list
+# and searched for the part when a query word has no hits at all.
+PART_MIN = 5  # shortest query token looked up inside longer tokens
+PART_TERM_MIN = 8  # only tokens at least this long are joined names worth looking inside
+PART_TERM_MAX = 40  # and at most this long: a longer token is data, not a name, and it is shown to the model
+
+
+def long_terms(store: Store) -> List[Tuple[str, int]]:
+    """[(token, messages)] for word-like index tokens of PART_TERM_MIN+ characters (cached per index state)."""
+    key = ("long",) + _version(store)
+    with _lock:
+        hit = _cache.get(key)
+    if hit is not None:
+        return hit  # type: ignore[return-value]
+    _ensure_vocab_view(store)
+    rows = store.db.execute("SELECT term, doc FROM temp.messages_vocab WHERE length(term) BETWEEN ? AND ?",
+                            (PART_TERM_MIN, PART_TERM_MAX)).fetchall()
+    out = [(r[0], int(r[1])) for r in rows if r[0].isalpha()]
+    with _lock:
+        for k in [k for k in _cache if k[0] == "long"]:
+            del _cache[k]
+        _cache[key] = out
+    return out
+
+
+def containing(store: Store, part: str, n: int = 5) -> List[str]:
+    """Up to n index tokens that contain `part` inside them (not as their whole), most used first."""
+    if len(part) < PART_MIN:
+        return []
+    hits = [(t, f) for t, f in long_terms(store) if part in t and t != part]
+    hits.sort(key=lambda tf: (-tf[1], len(tf[0]), tf[0]))
+    return [t for t, _ in hits[:n]]
 
 
 # ---- name vocabulary: titles, projects, file names -------------------------------------

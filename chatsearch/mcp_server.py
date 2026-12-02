@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Dict, List, Optional
 
 from chatsearch import indexer, semantic
+from chatsearch.ingest.common import command_lines
 from chatsearch import search as search_mod
 from chatsearch.search import HL_END, HL_START
 from chatsearch.store import Store
@@ -194,11 +195,13 @@ def _open_link(r: dict) -> str:
         return f"open: {_q(r['url'])}"
     if r.get("resume_cmd"):
         # Built by ingest.common.resume_command (no control characters); kept exactly, spaces included.
-        cmd = str(r["resume_cmd"])
-        if any(ord(ch) < 32 or 0x7f <= ord(ch) <= 0x9f or ch in "\u2028\u2029" for ch in cmd):
-            cmd = _one_line(cmd)
-        cmd = cmd if len(cmd) <= 2 * FIELD_LIMIT else cmd[:2 * FIELD_LIMIT] + " …"
-        return f"resume: {_defang(cmd)}"
+        out = []
+        for label, cmd in command_lines(str(r["resume_cmd"])):  # a Windows folder: a cmd line and a PowerShell line
+            if any(ord(ch) < 32 or 0x7f <= ord(ch) <= 0x9f or ch in "\u2028\u2029" for ch in cmd):
+                cmd = _one_line(cmd)
+            cmd = cmd if len(cmd) <= 2 * FIELD_LIMIT else cmd[:2 * FIELD_LIMIT] + " …"
+            out.append(f"resume{f' ({label})' if label else ''}: {_defang(cmd)}")
+        return "\n   ".join(out)
     return "open: (no link)"
 
 

@@ -17,6 +17,7 @@ import pytest
 
 from chatsearch import indexer
 from chatsearch.ingest import claude_code_history as hist
+from chatsearch.ingest.common import shell_cd
 from chatsearch.search import search
 from chatsearch.store import Store
 from tests.conftest import SESSION_A, SESSION_B
@@ -104,7 +105,7 @@ def test_deleted_session_recovered_from_prompts(hstore, env):
     assert c is not None
     assert c["source"] == "claude-code"
     assert c["title"].startswith("migrate the cron jobs in legacy-app")
-    want = f'cd "{LEGACY_APP}"' if os.name == "nt" else f"cd {LEGACY_APP}"  # quoted for the user's shell
+    want = shell_cd(LEGACY_APP, windows=True) if os.name == "nt" else f"cd {LEGACY_APP}"  # quoted for the user's shell
     assert c["resume_cmd"] == want and "--resume" not in c["resume_cmd"]
     assert c["project"] == "legacy-app" and c["cwd"] == LEGACY_APP
     assert c["origin"].endswith("history.jsonl")
@@ -145,7 +146,7 @@ def test_prompts_without_session_id_grouped_by_project_and_gap(hstore):
     c1 = hstore.conversation(first)
     assert c1["title"] == "outline chapter 2 of my thesis on monsoon rainfall"
     assert c1["project"] == "thesis"  # Windows path handled
-    assert c1["resume_cmd"] == f'cd "{OLD_PROJ}"'
+    assert c1["resume_cmd"] == shell_cd(OLD_PROJ, windows=True) and c1["resume_cmd"].startswith("cmd: cd /d ")
     roles = [(m["role"], m["text"]) for m in c1["messages"]]
     assert ("tool", "Command: /compact") in roles
     assert ("user", "add citations for the IMD gridded dataset") in roles
@@ -186,7 +187,7 @@ def test_transcript_deleted_later_then_restored(hstore, env):
     c = hstore.conversation(f"cc:{SESSION_B}")
     assert c["origin"].endswith("history.jsonl")
     assert c["messages"][0]["text"].startswith("Transcript deleted by Claude Code")
-    assert c["resume_cmd"] == ('cd "/home/alex/site"' if os.name == "nt" else "cd /home/alex/site")
+    assert c["resume_cmd"] == (shell_cd("/home/alex/site", windows=True) if os.name == "nt" else "cd /home/alex/site")
     # The transcript comes back (e.g. restored from a backup): it replaces the prompts-only copy.
     shutil.move(str(saved), proj / f"{SESSION_B}.jsonl")
     indexer.run(hstore, log=lambda m: None)

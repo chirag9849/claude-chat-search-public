@@ -28,6 +28,11 @@ from chatsearch.models import Conversation, FileRef, Message
 
 TOOL_TEXT_LIMIT = 2000  # characters of tool output kept for keyword search
 WRITE_TEXT_LIMIT = 4000  # characters of written file content kept for keyword search
+WRITE_TAIL_WORDS = 2000  # past the limit, up to this many new words of the file are kept (no repeats)
+WRITE_TAIL_LABEL = "[further down: "
+WRITE_SCAN_CHARS = 1_000_000  # how far into a written file the words past the cut are looked for
+WRITE_WORD_MAX = 40  # a "word" longer than this is not kept (a 50 MB run of one letter is not a word)
+_WORD = re.compile(r"[^\W_]{3,}", re.UNICODE)
 
 _NOISE_TAG_NAMES = ("command-name", "command-message", "command-args", "local-command-stdout",
                     "local-command-stderr", "system-reminder", "bash-stdout", "bash-stderr")
@@ -97,6 +102,26 @@ def discover(roots: Iterable[Path]) -> Dict[str, List[Path]]:
         # Main transcript first, sub-agents after.
         files.sort(key=lambda p: (p.parent.name == "subagents", str(p)))
     return groups
+
+
+def written_text(content: str) -> str:
+    """A file Claude wrote, as kept for keyword search: the first WRITE_TEXT_LIMIT characters, then
+    the words further down that the head does not already have, once each, in order. A word from the
+    end of a long file still finds the chat; the snippet stays the head, which is what he saw first."""
+    if len(content) <= WRITE_TEXT_LIMIT:
+        return content
+    head = short(content, WRITE_TEXT_LIMIT)
+    seen = {w.lower() for w in _WORD.findall(content[:WRITE_TEXT_LIMIT])}
+    tail: List[str] = []
+    for mt in _WORD.finditer(content, WRITE_TEXT_LIMIT, WRITE_SCAN_CHARS):  # one word at a time: bounded memory
+        w = mt.group()
+        k = w.lower()
+        if len(w) <= WRITE_WORD_MAX and k not in seen and not (k.isdigit() and len(k) < 4):  # small counts and line numbers say little
+            seen.add(k)
+            tail.append(w)
+            if len(tail) >= WRITE_TAIL_WORDS:
+                break
+    return head + ("\n" + WRITE_TAIL_LABEL + " ".join(tail) + "]" if tail else "")
 
 
 def signature(files: List[Path]) -> str:
@@ -400,7 +425,7 @@ def parse_session(session_id: str, files: List[Path]) -> Optional[Conversation]:
                         if fp:
                             pending_files.append((fp, file_kind_for_tool(name)))
                         if name == "Write" and inp.get("content"):
-                            written.append(f"[{fp}]\n" + short(str(inp["content"]), WRITE_TEXT_LIMIT))
+                            written.append(f"[{fp}]\n" + written_text(str(inp["content"])))
             role = "tool" if sidechain else "assistant"
             idx = add(role, "\n".join(t for t in texts if t), ts) if texts else -1
             tool_text = "\n".join(tool_lines + written)

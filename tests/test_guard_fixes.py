@@ -121,11 +121,17 @@ def test_powershell_curly_quotes_lose_the_cd_part():
         assert resume_command(path, "abc-123", windows=True) == "claude --resume abc-123"
 
 
-def test_windows_commands_keep_their_old_text():
-    # d4cca12 on Windows: always double quotes, then && claude --resume <id>.
-    assert resume_command("C:\\Users\\alex\\proj", "abc-123", windows=True) == 'cd "C:\\Users\\alex\\proj" && claude --resume abc-123'
-    assert resume_command("C:\\Users\\alex\\my work\\a b", "abc-123", windows=True) == 'cd "C:\\Users\\alex\\my work\\a b" && claude --resume abc-123'
-    assert resume_command("C:\\a & calc", "abc", windows=True) == 'cd "C:\\a & calc" && claude --resume abc'
+def test_windows_commands_have_a_cmd_line_and_a_powershell_line():
+    # cmd needs /d to change drive; Windows PowerShell 5.1 has no "&&", so its line uses ";".
+    assert resume_command("C:\\Users\\alex\\proj", "abc-123", windows=True) == (
+        'cmd: cd /d "C:\\Users\\alex\\proj" && claude --resume abc-123\n'
+        "PowerShell: Set-Location -LiteralPath 'C:\\Users\\alex\\proj'; claude --resume abc-123")
+    assert resume_command("C:\\Users\\alex\\my work\\a b", "abc-123", windows=True) == (
+        'cmd: cd /d "C:\\Users\\alex\\my work\\a b" && claude --resume abc-123\n'
+        "PowerShell: Set-Location -LiteralPath 'C:\\Users\\alex\\my work\\a b'; claude --resume abc-123")
+    assert resume_command("C:\\a & calc", "abc", windows=True) == (
+        'cmd: cd /d "C:\\a & calc" && claude --resume abc\n'
+        "PowerShell: Set-Location -LiteralPath 'C:\\a & calc'; claude --resume abc")
 
 
 def test_posix_backslash_folder_gets_no_cd_part():
@@ -142,7 +148,9 @@ def test_mcp_shows_the_resume_command_exactly(store):
                               resume_cmd=resume_command("C:\\w\\two  spaces", "abc-123", windows=True),
                               messages=[Message(0, "user", "needle", NOW)]))
     store.commit()
-    assert 'resume: cd "C:\\w\\two  spaces" && claude --resume abc-123' in m.search_chats("needle")
+    out = m.search_chats("needle")
+    assert 'resume (cmd): cd /d "C:\\w\\two  spaces" && claude --resume abc-123' in out
+    assert "resume (PowerShell): Set-Location -LiteralPath 'C:\\w\\two  spaces'; claude --resume abc-123" in out
 
 
 # ---- long queries -------------------------------------------------------------------------------

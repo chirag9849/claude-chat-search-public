@@ -65,3 +65,28 @@ python -m eval.probe_index --queries mine.tsv --set FILE_SIZE_DAMP=0
 ```
 
 A real index differs from the fictional one in one way that matters: a few very long sessions (thousands of messages, hundreds of files) contain almost every common word. The `FILE_SIZE_DAMP` default was chosen on a real index with this tool, with a held-out query set.
+
+## Recall benchmark (half-remembered words)
+
+`recall_corpus.py` and `recall.py` are a second, larger benchmark for the main use: one or two
+half-remembered words should find the chat. The corpus is generated from a fixed seed: 400 chats
+in all three formats (Claude Code transcripts, prompt history only, claude.ai export), 5 to 200
+messages each, many with the same title, long chats that change topic half way. 335 queries in
+14 classes (exact rare word, common plus rare, two words from different turns, misspelt, word
+stem, part of an identifier, number or version, error fragment, title only, assistant only, code
+only, synonym description, Hinglish spelling, old long chat against recent short ones). Each
+query has one right chat; the builder drops any query another chat could also answer.
+
+```bash
+python -m eval.recall                  # 400 chats, library + web API + MCP tool
+python -m eval.recall --chats 5000     # same queries among 5,000 chats
+python -m eval.recall --misses         # list queries ranked below 3
+```
+
+The same classes (all but `synonym`) can be cut from a real index. This prints class names and
+numbers only, never query text, chat ids or titles; the index is copied read-only first:
+
+```bash
+python -m eval.recall_probe            # current settings
+python -m eval.recall_probe --ab       # the recall changes off, then on (search-time changes only)
+```

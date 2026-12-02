@@ -123,6 +123,7 @@ def index_claude_code(store: Store, roots: List[Path], log: Log = print) -> dict
             updated += 1
         batch.tick()
     _fix_tool_written_titles(store, groups)
+    _refresh_long_writes(store, groups)
     # Sessions whose files were deleted from disk are dropped from the index too.
     # Only sessions that came from one of the scanned folders are candidates.
     live = {f"cc:{sid}" for sid in groups}
@@ -155,6 +156,7 @@ def index_claude_code(store: Store, roots: List[Path], log: Log = print) -> dict
             "left_out": left_out}
 
 
+WRITE_RULES = "1"  # bump when claude_code.written_text changes, so chats with long written files are re-read
 TITLE_RULES = "2"  # bump when the title rules in claude_code.parse_session change
 
 
@@ -178,6 +180,52 @@ def _fix_tool_written_titles(store: Store, groups: Dict[str, List[Path]]) -> Non
             store.begin()
             store.db.execute("UPDATE conversations SET title=? WHERE id=?", (conv.title, row["id"]))
     store.set_meta("cc_title_rules", TITLE_RULES)
+    store.commit()
+
+
+def _refresh_long_writes(store: Store, groups: Dict[str, List[Path]]) -> None:
+    """Once per WRITE_RULES: re-read chats an older version stored with a cut written file, and swap
+    only the message texts that changed, in place. The chat row, its file list and its meaning
+    vectors stay, so nothing is re-embedded. A chat whose transcript is gone, changed, or now reads
+    as a different list of messages is left exactly as it was (the normal refresh handles changes)."""
+    if store.get_meta("cc_write_rules") == WRITE_RULES:
+        return
+    rows = store.db.execute(
+        "SELECT DISTINCT c.id, c.sig FROM conversations c JOIN messages m ON m.conv_id = c.id "
+        "WHERE c.source='claude-code' AND m.role='tool' AND length(m.text) > ? AND instr(m.text, ?) > 0",
+        (claude_code.WRITE_TEXT_LIMIT, " \u2026")).fetchall()
+    for row in rows:
+        sid = row["id"][3:]
+        files = groups.get(sid)
+        if not files or claude_code.signature(files) != row["sig"]:
+            continue
+        try:
+            conv = claude_code.parse_session(sid, files)
+        except Exception:
+            continue
+        if conv is None:
+            continue
+        old = store.db.execute("SELECT rowid, idx, role, ts, text FROM messages WHERE conv_id=? ORDER BY idx",
+                               (row["id"],)).fetchall()
+        new = sorted(conv.messages, key=lambda m: m.idx)
+        if [(r["idx"], r["role"]) for r in old] != [(m.idx, m.role) for m in new]:
+            continue
+        changed = [(r, m) for r, m in zip(old, new) if (_clean(m.text) or "") != r["text"]]
+        if not changed:
+            continue
+        store.begin()
+        store.db.execute("SAVEPOINT writes")
+        try:
+            for r, m in changed:  # delete + insert, so the keyword index triggers see the change
+                store.db.execute("DELETE FROM messages WHERE rowid=?", (r["rowid"],))
+                store.db.execute("INSERT INTO messages(rowid, conv_id, idx, role, ts, text) VALUES (?,?,?,?,?,?)",
+                                 (r["rowid"], row["id"], r["idx"], r["role"], r["ts"], _clean(m.text) or ""))
+        except Exception:
+            store.db.execute("ROLLBACK TO writes")
+            store.db.execute("RELEASE writes")
+            continue
+        store.db.execute("RELEASE writes")
+    store.set_meta("cc_write_rules", WRITE_RULES)
     store.commit()
 
 

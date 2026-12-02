@@ -351,6 +351,19 @@ footer {
 <script>
   // Sessions rebuilt from prompt history can't be resumed; their command only opens the folder.
   function copyLabel(cmd) { return /--resume/.test(cmd || "") ? "Copy resume command" : "Copy folder command"; }
+  // A Windows folder has two lines, "cmd: ..." and "PowerShell: ..."; one button copies each (without its label).
+  function cmdParts(cmd) {
+    return String(cmd || "").split("\n").map(l => {
+      const m = /^(cmd|PowerShell): (.*)$/.exec(l);
+      return m ? { label: m[1], text: m[2] } : { label: "", text: l };
+    });
+  }
+  function copyButtons(cmd, primary, attr) {
+    const parts = cmdParts(cmd);
+    return parts.map((p, i) => '<button type="button" class="btn' + (primary ? " primary" : "") + '" ' + attr(i) + '>' +
+      (p.label ? copyLabel(cmd).replace("Copy ", "Copy ") + " (" + p.label + ")" : copyLabel(cmd)) + "</button>").join("");
+  }
+  function copyPart(cmd, i) { const p = cmdParts(cmd)[i] || cmdParts(cmd)[0]; return p.text; }
   // A Claude Code session with no "--resume" command was rebuilt from ~/.claude/history.jsonl: only the prompts are left.
   function promptsOnly(c) { return !!c && c.source === "claude-code" && !/--resume/.test(c.resume_cmd || ""); }
 "use strict";
@@ -624,7 +637,7 @@ footer {
     }
     h += '<div class="actions">';
     if (r.url) h += '<a class="btn primary" data-act="open" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open in Claude ↗</a>';
-    if (r.resume_cmd) h += '<button type="button" class="btn' + (r.url ? "" : " primary") + '" data-act="copy">' + copyLabel(r.resume_cmd) + '</button>';
+    if (r.resume_cmd) h += copyButtons(r.resume_cmd, !r.url, i => 'data-act="copy" data-k="' + i + '"');
     h += '<button type="button" class="btn ghost" data-act="view" data-msg="-1">View</button>';
     h += "</div></li>";
     return h;
@@ -660,7 +673,7 @@ footer {
     if (!r) return;
     const act = e.target.closest("[data-act]");
     if (act && act.dataset.act === "open") return; // the link opens itself
-    if (act && act.dataset.act === "copy") { e.preventDefault(); copyText(r.resume_cmd || ""); return; }
+    if (act && act.dataset.act === "copy") { e.preventDefault(); copyText(copyPart(r.resume_cmd, Number(act.dataset.k || 0))); return; }
     let msg = -1;
     if (act && act.dataset.act === "view") msg = Number(act.dataset.msg);
     markSelected(card);
@@ -788,7 +801,7 @@ footer {
     }
     h += '<div class="ptools">';
     if (c.url) h += '<a class="btn primary" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">Open in Claude ↗</a>';
-    if (c.resume_cmd) h += '<button type="button" class="btn' + (c.url ? "" : " primary") + '" id="pcopy">' + copyLabel(c.resume_cmd) + '</button>';
+    if (c.resume_cmd) h += copyButtons(c.resume_cmd, !c.url, i => 'data-pcopy="' + i + '"');
     if (files) h += '<label><input type="checkbox" id="ptoolsbox"> Show tool calls <span id="ptoolcount"></span></label>';
     h += "</div>";
     if (files && files.length) {
@@ -877,7 +890,8 @@ footer {
   }
   $("#panel").addEventListener("click", e => {
     if (e.target.closest("#pclose")) { closePanel(); return; }
-    if (e.target.closest("#pcopy")) { if (current) copyText(current.resume_cmd || ""); return; }
+    const pc = e.target.closest("[data-pcopy]");
+    if (pc) { if (current) copyText(copyPart(current.resume_cmd, Number(pc.dataset.pcopy))); return; }
     const t = e.target.closest(".msg.tool .toggle");
     if (t) { const el = t.closest(".msg"); expandTool(el, el.classList.contains("collapsed")); return; }
     const f = e.target.closest(".fchip[data-msg]");

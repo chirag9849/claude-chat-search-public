@@ -11,6 +11,7 @@ import textwrap
 from pathlib import Path
 
 from chatsearch import indexer, paths, semantic
+from chatsearch.ingest.common import command_lines
 from chatsearch.search import HL_END, HL_START, find_files, search
 from chatsearch.store import Store
 
@@ -30,6 +31,16 @@ _CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 # A one-line field (title, project, path, id, date) with a line break in it would print a line that looks
 # like the tool's own ("open: ...", "id: ..."). Only message text (lines=True) keeps its line breaks.
 _BREAKS = re.compile(r"[\n\r\t\u2028\u2029]")
+
+
+def _open_text(url, cmd, pad: str) -> str:
+    """The 'open:' text: the chat's link, or the command (a Windows folder: a cmd line and a PowerShell line)."""
+    if url:
+        return _t(url)
+    lines = command_lines(cmd)
+    if len(lines) == 1 and not lines[0][0]:
+        return _t(cmd)
+    return ("\n" + pad).join(f"{lab or 'shell'}: {_t(c)}" for lab, c in lines)
 
 
 def _t(value, keep_marks: bool = False, lines: bool = False) -> str:
@@ -143,7 +154,7 @@ def cmd_search(args) -> None:
         for s in r.get("snippets", [])[:2]:
             line = " ".join(_t(s["text"], keep_marks=True).split())
             print("    " + _hl(textwrap.shorten(line, 220, placeholder=" ...") if HL_START not in line else line[:260], color))
-        print(f"    open: {_t(r.get('url') or r.get('resume_cmd'))}")
+        print(f"    open: {_open_text(r.get('url'), r.get('resume_cmd'), '          ')}")
         print(f"    id:   {_t(r['id'])}\n")
 
 
@@ -158,7 +169,7 @@ def cmd_files(args) -> None:
         print(f"    in: {_t(r['title'])}  ({r['source']})")
         if r["path"] and r["path"] != r["name"]:
             print(f"    path: {_t(r['path'])}")
-        print(f"    open: {_t(r['url'] or r['resume_cmd'])}\n")
+        print(f"    open: {_open_text(r['url'], r['resume_cmd'], '          ')}\n")
 
 
 def cmd_show(args) -> None:
@@ -173,7 +184,7 @@ def cmd_show(args) -> None:
     if not c:
         sys.exit("No chat with that id. Use the id printed by `chatsearch search`.")
     print(f"# {_t(c['title'])}\n{c['source']} | {_date(c['created_at'])} -> {_date(c['updated_at'])}")
-    print(f"open: {_t(c['url'] or c['resume_cmd'])}\n")
+    print(f"open: {_open_text(c['url'], c['resume_cmd'], '      ')}\n")
     if _prompts_only(c):
         print("Claude Code deleted this session's full transcript. Only the prompts you typed were kept,\n"
               "recovered from your prompt history.\n")

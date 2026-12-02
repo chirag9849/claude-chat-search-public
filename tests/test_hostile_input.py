@@ -4,6 +4,7 @@ indexes, zip bombs, terminal escapes. Every test here failed before the fix it g
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import zipfile
 from datetime import datetime, timezone
@@ -115,8 +116,9 @@ def test_windows_unsafe_folder_gets_no_cd(cwd):
 
 
 def test_windows_plain_folder_unchanged():
-    assert resume_command("C:\\Users\\alex\\code\\a & b", "abc", windows=True) == \
-        'cd "C:\\Users\\alex\\code\\a & b" && claude --resume abc'
+    assert resume_command("C:\\Users\\alex\\code\\a & b", "abc", windows=True) == (
+        'cmd: cd /d "C:\\Users\\alex\\code\\a & b" && claude --resume abc\n'
+        "PowerShell: Set-Location -LiteralPath 'C:\\Users\\alex\\code\\a & b'; claude --resume abc")
 
 
 def test_unsafe_session_id_is_never_in_the_command():
@@ -128,8 +130,11 @@ def test_command_stored_by_an_older_version_is_requoted(store):
     store.db.execute("INSERT INTO conversations(id, source, title, cwd, resume_cmd) VALUES (?,?,?,?,?)",
                      ("cc:s9", "claude-code", "t", "/w/a;evil", "cd /w/a;evil && claude --resume s9"))
     store.commit()
-    assert store.conversation("cc:s9")["resume_cmd"] == "cd '/w/a;evil' && claude --resume s9"
-    assert checked_resume('cd "C:\\a"', "C:\\a", "cc:h1", windows=True) == 'cd "C:\\a"'
+    # The stored line is made again from the folder, in the form for this platform.
+    want = (resume_command("/w/a;evil", "s9", windows=True) if os.name == "nt"
+            else "cd '/w/a;evil' && claude --resume s9")
+    assert store.conversation("cc:s9")["resume_cmd"] == want
+    assert checked_resume('cd "C:\\a"', "C:\\a", "cc:h1", windows=True) == shell_cd("C:\\a", windows=True)
 
 
 # ---- index and query robustness ---------------------------------------------------------------

@@ -111,18 +111,42 @@ SAFE_SESSION_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _WIN_UNSAFE = set('"%$`\u201c\u201d\u201e')
 
 
+# PowerShell reads these four as single quotes; inside '...' each one is doubled to stand for itself.
+_PS_QUOTES = "'\u2018\u2019\u201a\u201b"
+CMD_LABEL = "cmd: "
+PS_LABEL = "PowerShell: "
+
+
+def _is_windows_path(path: str) -> bool:
+    return os.name == "nt" or bool(re.match(r"[A-Za-z]:[\\/]|\\\\", path))
+
+
+def _ps_quote(path: str) -> str:
+    return "'" + "".join(ch * 2 if ch in _PS_QUOTES else ch for ch in path) + "'"
+
+
+def _win_cd(path: str) -> tuple:
+    """(cmd part, PowerShell part) that go into the folder, or None when it cannot be quoted safely.
+    cmd needs "/d" to change drive (plain "cd" exits 0 and stays on C:) and cannot cd into a UNC folder
+    (pushd maps it to a drive letter); Windows PowerShell 5.1 has no "&&", so its line uses ";"."""
+    if any(ch in _WIN_UNSAFE for ch in path):
+        return None
+    cmd_cd = f'pushd "{path}"' if path.startswith("\\\\") else f'cd /d "{path}"'
+    return cmd_cd, f"Set-Location -LiteralPath {_ps_quote(path)}"
+
+
 def shell_cd(path: str, windows: bool = None) -> str:
-    """'cd <path>' quoted for the user's shell, or "" when the path cannot be quoted safely."""
+    """The command that goes into the folder, quoted for the user's shell, or "" when the path cannot be
+    quoted safely. A Windows folder gives two labelled lines (cmd and PowerShell); a POSIX folder one."""
     # Control characters, and the Unicode line and paragraph separators (U+0085, U+2028, U+2029), would
     # split the command into several lines where it is shown.
     if not path or any(ord(ch) < 32 or 127 <= ord(ch) <= 159 or ch in "\u2028\u2029" for ch in path):
         return ""
     if windows is None:  # a Windows path (an index of Windows sessions) keeps Windows quoting
-        windows = os.name == "nt" or bool(re.match(r"[A-Za-z]:[\\/]|\\\\", path))
+        windows = _is_windows_path(path)
     if windows:
-        if any(ch in _WIN_UNSAFE for ch in path):
-            return ""
-        return f'cd "{path}"'
+        w = _win_cd(path)
+        return f"{CMD_LABEL}{w[0]}\n{PS_LABEL}{w[1]}" if w else ""
     if "\\" in path:
         return ""  # fish reads \\ and \' inside single quotes, so shlex quoting is not safe there
     # "cd -P" would read a folder named "-P" as an option; "--" ends the options (only needed then).
@@ -130,12 +154,33 @@ def shell_cd(path: str, windows: bool = None) -> str:
 
 
 def resume_command(cwd: str, session_id: str, windows: bool = None) -> str:
-    """'cd <folder> && claude --resume <id>', or less when a part is not safe to paste."""
+    """'cd <folder> && claude --resume <id>', or less when a part is not safe to paste. For a Windows
+    folder: a cmd line and a PowerShell line, one under the other."""
     if not SAFE_SESSION_ID.fullmatch(session_id or ""):
         return shell_cd(cwd, windows)
     cmd = f"claude --resume {session_id}"
-    cd = shell_cd(cwd, windows) if cwd else ""
+    if not cwd or any(ord(ch) < 32 or 127 <= ord(ch) <= 159 or ch in "\u2028\u2029" for ch in cwd):
+        return cmd
+    if windows is None:
+        windows = _is_windows_path(cwd)
+    if windows:
+        w = _win_cd(cwd)
+        return f"{CMD_LABEL}{w[0]} && {cmd}\n{PS_LABEL}{w[1]}; {cmd}" if w else cmd
+    cd = shell_cd(cwd, False)
     return f"{cd} && {cmd}" if cd else cmd
+
+
+def command_lines(cmd: str) -> list:
+    """[(label, command)] of a stored resume / folder command: one entry, or cmd and PowerShell."""
+    out = []
+    for line in str(cmd or "").split("\n"):
+        for lab in (CMD_LABEL, PS_LABEL):
+            if line.startswith(lab):
+                out.append((lab.rstrip(": "), line[len(lab):]))
+                break
+        else:
+            out.append(("", line))
+    return out
 
 
 def checked_resume(cmd: str, cwd: str, conv_id: str, windows: bool = None) -> str:

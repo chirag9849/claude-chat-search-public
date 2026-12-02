@@ -41,6 +41,7 @@ ROLE_WEIGHT = {"user": 1.15, "assistant": 1.0, "tool": 0.55}
 KIND_RANK = {"created": 0, "uploaded": 0, "artifact": 0, "project_doc": 1, "edited": 1, "read": 2, "mentioned": 3}
 TYPOS = True  # correct words that are (almost) absent from the index
 FEW_HITS = 0  # a word in at most this many messages is a typo candidate
+PARTS = True  # a word with no hits and no typo fix may be part of a longer joined name (camelCase, joinedwords)
 NAME_IDF = True  # weight query words by rarity when matching names
 KW_CONV = True  # when no message has all the words, score chats by word coverage across messages
 RECENCY_TIEBREAK = True  # equal scores: newer chat first (recency never outweighs a better match)
@@ -192,6 +193,8 @@ def _correct(store: Store, w: _Word) -> None:
         return  # the chats use this word: not a typo
     cands = lexicon.closest(w.text, lexicon.message_terms(store, w.stem[0]), extra=[w.stem], n=2)
     w.msg_alts = [t for t, d, f in cands if f > hits]
+    if not w.msg_alts and PARTS:  # part of a joined name: "FreightLedger" in "fetchFreightLedger"
+        w.msg_alts = lexicon.containing(store, w.stem)
     names = lexicon.name_vocab(store)
     if w.text not in names and not any(w.text in nm for nm in names if len(w.text) >= 4):
         cands = lexicon.closest(w.text, list(names.items()), n=2)

@@ -181,6 +181,21 @@ def _matrix(store: Store):
     rows = store.db.execute("SELECT id, conv_id, msg_idx, vector FROM chunks WHERE vector IS NOT NULL").fetchall()
     if not rows:
         return None, []
+    sizes: Dict[int, int] = {}
+    for r in rows:
+        sizes[len(r["vector"])] = sizes.get(len(r["vector"]), 0) + 1
+    want = max(sizes, key=lambda n: (sizes[n], n))  # the usual length is the expected one
+    if want % 2 == 0 and want > 0:
+        good = [r for r in rows if len(r["vector"]) == want]
+    else:
+        good = []
+    if len(good) != len(rows):
+        import logging
+        logging.getLogger(__name__).warning(
+            "Meaning index: %d stored vector(s) with the wrong size were skipped.", len(rows) - len(good))
+    if not good:
+        return None, []
+    rows = good
     mat = np.frombuffer(b"".join(r["vector"] for r in rows), dtype=np.float16).reshape(len(rows), -1)
     meta = [(r["id"], r["conv_id"], r["msg_idx"]) for r in rows]
     with _lock:

@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.4 (2026-12-03)
+
+Better recall for half-remembered words, and a clearer resume line on Windows.
+
+- Typo fixes now reach words that were said in only one message.
+- A part of a joined name is found: "FreightLedger" in `fetchFreightLedger` is found by "freight".
+- Words deep in a long file Claude wrote are kept, where before the text was cut at a limit. Small numbers are left out of the words kept past the cut.
+- On Windows the resume line is now two labelled lines: one for cmd (`cd /d`) and one for PowerShell. Folders with unsafe characters still get no `cd` part, and lines stored by older versions are updated.
+- An index made by an older version is upgraded once by itself, in place. Nothing is embedded again.
+- Two size limits for very long words: a word over 40 characters is not kept from a long written file, and is not used as a part of a joined name. The scan of a written file also stops after 1,000,000 characters.
+- One damaged meaning vector in the index is now skipped with a warning, and meaning search keeps working.
+- A new recall benchmark in `eval/` and a fast recall check in the tests.
+
 ## v0.1.3 (2026-12-03)
 
 Robustness, safety and a cleaner benchmark, from a review that tried to break it.
