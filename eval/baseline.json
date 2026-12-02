@@ -1,0 +1,2981 @@
+{
+ "config": {
+  "semantic": false,
+  "model": null,
+  "mode": "auto",
+  "queries": 171,
+  "chats": 320,
+  "background_chats": 250
+ },
+ "overall": {
+  "n": 171,
+  "r@1": 0.871,
+  "r@5": 0.942,
+  "mrr@10": 0.903
+ },
+ "by_split": {
+  "dev": {
+   "n": 87,
+   "r@1": 0.851,
+   "r@5": 0.931,
+   "mrr@10": 0.889
+  },
+  "test": {
+   "n": 84,
+   "r@1": 0.893,
+   "r@5": 0.952,
+   "mrr@10": 0.918
+  }
+ },
+ "by_kind": {
+  "file": {
+   "n": 24,
+   "r@1": 1.0,
+   "r@5": 1.0,
+   "mrr@10": 1.0
+  },
+  "keyword1": {
+   "n": 23,
+   "r@1": 0.826,
+   "r@5": 0.826,
+   "mrr@10": 0.826
+  },
+  "keyword2": {
+   "n": 22,
+   "r@1": 0.818,
+   "r@5": 0.955,
+   "mrr@10": 0.867
+  },
+  "mixed": {
+   "n": 17,
+   "r@1": 0.824,
+   "r@5": 0.941,
+   "mrr@10": 0.882
+  },
+  "old": {
+   "n": 14,
+   "r@1": 0.857,
+   "r@5": 0.929,
+   "mrr@10": 0.893
+  },
+  "phrase": {
+   "n": 18,
+   "r@1": 0.944,
+   "r@5": 1.0,
+   "mrr@10": 0.972
+  },
+  "typo": {
+   "n": 18,
+   "r@1": 0.944,
+   "r@5": 0.944,
+   "mrr@10": 0.954
+  },
+  "vague": {
+   "n": 35,
+   "r@1": 0.8,
+   "r@5": 0.943,
+   "mrr@10": 0.862
+  }
+ },
+ "by_kind_split": {
+  "file/dev": {
+   "n": 12,
+   "r@1": 1.0,
+   "r@5": 1.0,
+   "mrr@10": 1.0
+  },
+  "file/test": {
+   "n": 12,
+   "r@1": 1.0,
+   "r@5": 1.0,
+   "mrr@10": 1.0
+  },
+  "keyword1/dev": {
+   "n": 12,
+   "r@1": 0.833,
+   "r@5": 0.833,
+   "mrr@10": 0.833
+  },
+  "keyword1/test": {
+   "n": 11,
+   "r@1": 0.818,
+   "r@5": 0.818,
+   "mrr@10": 0.818
+  },
+  "keyword2/dev": {
+   "n": 11,
+   "r@1": 0.909,
+   "r@5": 1.0,
+   "mrr@10": 0.939
+  },
+  "keyword2/test": {
+   "n": 11,
+   "r@1": 0.727,
+   "r@5": 0.909,
+   "mrr@10": 0.795
+  },
+  "mixed/dev": {
+   "n": 9,
+   "r@1": 0.778,
+   "r@5": 0.889,
+   "mrr@10": 0.833
+  },
+  "mixed/test": {
+   "n": 8,
+   "r@1": 0.875,
+   "r@5": 1.0,
+   "mrr@10": 0.938
+  },
+  "old/dev": {
+   "n": 7,
+   "r@1": 0.714,
+   "r@5": 0.857,
+   "mrr@10": 0.786
+  },
+  "old/test": {
+   "n": 7,
+   "r@1": 1.0,
+   "r@5": 1.0,
+   "mrr@10": 1.0
+  },
+  "phrase/dev": {
+   "n": 9,
+   "r@1": 0.889,
+   "r@5": 1.0,
+   "mrr@10": 0.944
+  },
+  "phrase/test": {
+   "n": 9,
+   "r@1": 1.0,
+   "r@5": 1.0,
+   "mrr@10": 1.0
+  },
+  "typo/dev": {
+   "n": 9,
+   "r@1": 0.889,
+   "r@5": 0.889,
+   "mrr@10": 0.907
+  },
+  "typo/test": {
+   "n": 9,
+   "r@1": 1.0,
+   "r@5": 1.0,
+   "mrr@10": 1.0
+  },
+  "vague/dev": {
+   "n": 18,
+   "r@1": 0.778,
+   "r@5": 0.944,
+   "mrr@10": 0.851
+  },
+  "vague/test": {
+   "n": 17,
+   "r@1": 0.824,
+   "r@5": 0.941,
+   "mrr@10": 0.874
+  }
+ },
+ "latency_ms": {
+  "median": 1.4,
+  "p95": 5.4,
+  "max": 254.3
+ },
+ "index_seconds": 0.1,
+ "embed_seconds": null,
+ "rows": [
+  {
+   "q": "dolomites",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C36"
+   ],
+   "got": [
+    "C36"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "dcf",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C22",
+    "C23"
+   ],
+   "got": [
+    "C23",
+    "C22",
+    "C64",
+    "C55"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "pvvx",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C14"
+   ],
+   "got": [
+    "C14",
+    "C15"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "iva",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C18"
+   ],
+   "got": [
+    "C18",
+    "C11"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "sublingo",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C08",
+    "C61",
+    "C11"
+   ],
+   "got": [
+    "C61",
+    "C11",
+    "C08"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "nespresso",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C28"
+   ],
+   "got": [
+    "C28"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "guesstimate",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C24"
+   ],
+   "got": [
+    "C24"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "ffmpeg",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C02",
+    "C03"
+   ],
+   "got": [
+    "C02",
+    "C03"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "argon2",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C05"
+   ],
+   "got": [
+    "C05"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "lisbon",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C35"
+   ],
+   "got": [
+    "C35"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "exif",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C45"
+   ],
+   "got": [
+    "C45"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "telegram",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C47"
+   ],
+   "got": [
+    "C47",
+    "C13"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "pillpal",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C12",
+    "C13"
+   ],
+   "got": [
+    "C12",
+    "C13",
+    "C46"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "recetario",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C05",
+    "C06",
+    "C07",
+    "C70"
+   ],
+   "got": [
+    "C05",
+    "C06",
+    "C70",
+    "C07"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "cirpass",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C20"
+   ],
+   "got": [
+    "C20"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "italy",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C36"
+   ],
+   "got": [],
+   "rank": null
+  },
+  {
+   "q": "landlord",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C34"
+   ],
+   "got": [],
+   "rank": null
+  },
+  {
+   "q": "interrail",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C69"
+   ],
+   "got": [
+    "C69"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "saragossa",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C24"
+   ],
+   "got": [],
+   "rank": null
+  },
+  {
+   "q": "capsules",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C28"
+   ],
+   "got": [],
+   "rank": null
+  },
+  {
+   "q": "referral",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C33"
+   ],
+   "got": [
+    "C33"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "weasyprint",
+   "kind": "keyword1",
+   "split": "test",
+   "relevant": [
+    "C66"
+   ],
+   "got": [
+    "C66"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "keychain",
+   "kind": "keyword1",
+   "split": "dev",
+   "relevant": [
+    "C70"
+   ],
+   "got": [
+    "C70"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "motion detection",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C01",
+    "C04"
+   ],
+   "got": [
+    "C01",
+    "C04"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "remove access",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C07",
+    "C05"
+   ],
+   "got": [
+    "C05",
+    "C07",
+    "N075",
+    "N068",
+    "N245"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "bluetooth sensor",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C14",
+    "C15"
+   ],
+   "got": [
+    "C14",
+    "C15",
+    "C43"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "deposit refund",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C34"
+   ],
+   "got": [
+    "C34",
+    "N174",
+    "N096",
+    "C30"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "canada visa",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C37"
+   ],
+   "got": [
+    "C37"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "protein diet",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C53"
+   ],
+   "got": [
+    "C53"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "sensitivity table",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C23",
+    "C22"
+   ],
+   "got": [
+    "C23",
+    "C22",
+    "N074",
+    "N190",
+    "N249",
+    "N039",
+    "N186",
+    "C13"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "whatsapp bot",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C17"
+   ],
+   "got": [
+    "C17",
+    "N129",
+    "N232",
+    "C47",
+    "C67",
+    "C19",
+    "C45",
+    "C07",
+    "C29",
+    "C66"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "case competition",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21",
+    "N239",
+    "N036",
+    "N084",
+    "N018",
+    "C28",
+    "N172",
+    "N099",
+    "N067",
+    "N185"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "mock interview",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C25"
+   ],
+   "got": [
+    "C25",
+    "C26",
+    "C65",
+    "C20",
+    "C56"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "pressure cooker",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C39"
+   ],
+   "got": [
+    "C39",
+    "C13"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "linkedin extension",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C10"
+   ],
+   "got": [
+    "C10",
+    "N052",
+    "N210",
+    "N183",
+    "N154",
+    "N141",
+    "N200",
+    "C08",
+    "C09"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "medicine reminder",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C12",
+    "C13"
+   ],
+   "got": [
+    "C12",
+    "N097",
+    "N198",
+    "C19",
+    "C13",
+    "C21"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "nutrition api",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C06"
+   ],
+   "got": [
+    "C70",
+    "C06",
+    "C67",
+    "C27"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "index fund",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C54"
+   ],
+   "got": [
+    "C54",
+    "C58",
+    "N065",
+    "N134",
+    "N174",
+    "N096",
+    "N111",
+    "N184",
+    "C34"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "xiaomi alarms",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C12"
+   ],
+   "got": [
+    "C14",
+    "C13",
+    "C15",
+    "C12",
+    "C09"
+   ],
+   "rank": 4
+  },
+  {
+   "q": "roommates split",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C44"
+   ],
+   "got": [
+    "C44",
+    "N136",
+    "N188",
+    "N015",
+    "C46",
+    "C24",
+    "C69",
+    "C63"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "breakfast startup",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C50"
+   ],
+   "got": [
+    "C64",
+    "C53",
+    "N081",
+    "N247",
+    "N104",
+    "N201",
+    "N115",
+    "N237",
+    "N001",
+    "N191"
+   ],
+   "rank": null
+  },
+  {
+   "q": "lentil stew",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C39"
+   ],
+   "got": [
+    "N114",
+    "N176",
+    "C39",
+    "C53",
+    "C58",
+    "N045",
+    "N203",
+    "N102",
+    "N077",
+    "N240"
+   ],
+   "rank": 3
+  },
+  {
+   "q": "accounting export",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C66"
+   ],
+   "got": [
+    "C66",
+    "N025"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "api keys",
+   "kind": "keyword2",
+   "split": "dev",
+   "relevant": [
+    "C70",
+    "C48"
+   ],
+   "got": [
+    "C70",
+    "C48",
+    "C67",
+    "C27"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "freight interview",
+   "kind": "keyword2",
+   "split": "test",
+   "relevant": [
+    "C65"
+   ],
+   "got": [
+    "C65",
+    "C26",
+    "C25",
+    "C20",
+    "C56"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "yolo fals triger",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C01"
+   ],
+   "got": [
+    "C01",
+    "C06",
+    "N084",
+    "C05",
+    "C12",
+    "C45",
+    "C26",
+    "C07",
+    "C34"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "flour stok",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C16"
+   ],
+   "got": [
+    "C16",
+    "C49",
+    "C12"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "dolomtes trip",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C36"
+   ],
+   "got": [
+    "C36",
+    "N009",
+    "N027",
+    "N051",
+    "N086",
+    "N142",
+    "N059",
+    "N040",
+    "N041",
+    "N017"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "wahtsapp bot panaderia",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C17"
+   ],
+   "got": [
+    "C17",
+    "N129",
+    "N232",
+    "C47",
+    "C67",
+    "C19",
+    "C45",
+    "C13"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "digtal product pasport",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C20"
+   ],
+   "got": [
+    "C20",
+    "C26",
+    "N083",
+    "N209",
+    "C42",
+    "C65",
+    "N211",
+    "N054",
+    "N053",
+    "N131"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "paela valenciana",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C38"
+   ],
+   "got": [
+    "C38"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "remindr app android",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C12",
+    "C13"
+   ],
+   "got": [
+    "N097",
+    "N198",
+    "N194",
+    "N128",
+    "C17",
+    "C12",
+    "C58",
+    "C14",
+    "N114",
+    "N176"
+   ],
+   "rank": 6
+  },
+  {
+   "q": "hypotesis testing",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C31"
+   ],
+   "got": [
+    "C31",
+    "C16",
+    "C01",
+    "C23",
+    "C05"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "guestimate ev chargers",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C24"
+   ],
+   "got": [
+    "C24",
+    "C35",
+    "C64",
+    "C55"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "humidty sensr bluetooth",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C14"
+   ],
+   "got": [
+    "C14",
+    "C15",
+    "C43"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "ffmpg timelapse stuter",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C02"
+   ],
+   "got": [
+    "C02"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "dcf inditx",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C22"
+   ],
+   "got": [
+    "C22",
+    "C23"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "northwnd case",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21",
+    "N239",
+    "N084",
+    "N018",
+    "N099",
+    "N153",
+    "N185",
+    "N122",
+    "N036",
+    "N002"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "expens splitter",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C44"
+   ],
+   "got": [
+    "C44"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "monetry policy euribor",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C30"
+   ],
+   "got": [
+    "C30",
+    "C11",
+    "N160",
+    "C04"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "chrome extenion dual subtitles",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C08",
+    "C61",
+    "C11"
+   ],
+   "got": [
+    "C08",
+    "C11",
+    "N141",
+    "N200",
+    "C63",
+    "C09",
+    "C61",
+    "N183",
+    "N154",
+    "C10"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "interail reservaton",
+   "kind": "typo",
+   "split": "dev",
+   "relevant": [
+    "C69"
+   ],
+   "got": [
+    "C69"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "canda visa",
+   "kind": "typo",
+   "split": "test",
+   "relevant": [
+    "C37"
+   ],
+   "got": [
+    "C37"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "el stock de harina sale mal",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C16"
+   ],
+   "got": [
+    "C16",
+    "C42",
+    "N022",
+    "N155",
+    "N082",
+    "N179",
+    "N197",
+    "N216",
+    "N208",
+    "C49"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "resumen por whatsapp para papá",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C17"
+   ],
+   "got": [
+    "C17",
+    "C67",
+    "C43",
+    "C16",
+    "C68",
+    "C19",
+    "C35",
+    "C61",
+    "N139",
+    "N142"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "reminder para los que deben",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C19"
+   ],
+   "got": [
+    "N216",
+    "C19",
+    "C12",
+    "N097",
+    "N198",
+    "C16",
+    "C35",
+    "N139",
+    "N206",
+    "C64"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "el laptop va lento",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C62"
+   ],
+   "got": [
+    "C62",
+    "N196",
+    "N179",
+    "N132",
+    "N197",
+    "C02",
+    "C07",
+    "C16",
+    "C35",
+    "C17"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "trip a lisboa con amigos",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C35"
+   ],
+   "got": [
+    "C35",
+    "N193",
+    "C10",
+    "C08",
+    "C61",
+    "C06",
+    "C70",
+    "N009",
+    "N027",
+    "N051"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "paella sin paellera",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C38"
+   ],
+   "got": [
+    "C38"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "formato de factura con iva",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C18"
+   ],
+   "got": [
+    "C18",
+    "N193",
+    "N155",
+    "N216",
+    "N082",
+    "N208",
+    "N022",
+    "C16",
+    "C68",
+    "N047"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "app para split los gastos del piso",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C44"
+   ],
+   "got": [
+    "C44",
+    "C59",
+    "C16",
+    "C47",
+    "N194",
+    "N128",
+    "N216",
+    "C35",
+    "C17",
+    "C58"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "track mis gastos diarios",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C59"
+   ],
+   "got": [
+    "C59",
+    "N196",
+    "N132",
+    "N064",
+    "C62",
+    "N103",
+    "C65",
+    "C06",
+    "C63",
+    "C08"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "invitación de boda en catalán",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C40"
+   ],
+   "got": [
+    "C40",
+    "N216",
+    "N022",
+    "N197",
+    "N170",
+    "N226",
+    "N113",
+    "N155",
+    "N238",
+    "N092"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "la app de la panadería de papá",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C16",
+    "C17"
+   ],
+   "got": [
+    "C17",
+    "N022",
+    "C16",
+    "N216",
+    "N194",
+    "N128",
+    "C68",
+    "C66",
+    "N155",
+    "N082"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "moho en el baño app",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C14"
+   ],
+   "got": [
+    "C14",
+    "C17",
+    "N197",
+    "N194",
+    "N128",
+    "C66",
+    "N179",
+    "C16",
+    "C58",
+    "C62"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "dónde invertir 300 al mes",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C54"
+   ],
+   "got": [
+    "C19",
+    "N137",
+    "C36",
+    "C33",
+    "N042",
+    "N182",
+    "C16",
+    "C05",
+    "C70",
+    "N113"
+   ],
+   "rank": null
+  },
+  {
+   "q": "protein vegetariana cómo llegar",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C53"
+   ],
+   "got": [
+    "C53",
+    "N240",
+    "N064",
+    "N022",
+    "N045",
+    "N102",
+    "N077",
+    "N143",
+    "N095",
+    "C68"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "la gestoría quiere el pdf statement",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C66"
+   ],
+   "got": [
+    "C66",
+    "N043",
+    "N159",
+    "N179",
+    "C17",
+    "N197",
+    "C37",
+    "C26",
+    "C60",
+    "C21"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "carta al banco para papá",
+   "kind": "mixed",
+   "split": "test",
+   "relevant": [
+    "C68"
+   ],
+   "got": [
+    "N137",
+    "C68",
+    "C35",
+    "C16",
+    "N139",
+    "N206",
+    "C17",
+    "C40",
+    "C19",
+    "N100"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "cuánto cuesta whatsapp por mensaje",
+   "kind": "mixed",
+   "split": "dev",
+   "relevant": [
+    "C67"
+   ],
+   "got": [
+    "C67",
+    "C17",
+    "C43",
+    "C61",
+    "N142",
+    "N162",
+    "N020",
+    "N037",
+    "N025",
+    "N165"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "that login link thing",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C05"
+   ],
+   "got": [
+    "C05",
+    "C07",
+    "N052",
+    "C10",
+    "N225",
+    "N210",
+    "N101"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "the two subtitles extension",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C08",
+    "C61",
+    "C11"
+   ],
+   "got": [
+    "C08",
+    "N044",
+    "C63",
+    "N081",
+    "C42",
+    "N183",
+    "N154",
+    "N141",
+    "C10",
+    "N200"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "app so grandma doesn't forget her pills",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C13",
+    "C12"
+   ],
+   "got": [
+    "C13",
+    "C12",
+    "N194",
+    "N128",
+    "C16",
+    "C17",
+    "C07",
+    "C58",
+    "C05",
+    "C10"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "the birdwatching pi project",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C03",
+    "C01",
+    "C04",
+    "C02"
+   ],
+   "got": [
+    "C04",
+    "C43",
+    "N103",
+    "C03",
+    "C55",
+    "N183",
+    "N154",
+    "N097",
+    "N196",
+    "C61"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "how to give my app to my parents on mac",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C07",
+    "C05"
+   ],
+   "got": [
+    "C07",
+    "N194",
+    "N128",
+    "C17",
+    "N145",
+    "C30",
+    "N089",
+    "C58",
+    "C25",
+    "C10"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "that chat where we won 2nd place",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21",
+    "C65"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "phone reads the bathroom thermometer",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C14"
+   ],
+   "got": [
+    "C14",
+    "C15",
+    "C12",
+    "C45",
+    "C43",
+    "N032",
+    "C16",
+    "C05",
+    "N211",
+    "N054"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "valuing a fashion retailer",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C22"
+   ],
+   "got": [
+    "N247",
+    "C64",
+    "N241",
+    "C22",
+    "N031",
+    "N191",
+    "N178",
+    "C31",
+    "C23",
+    "N033"
+   ],
+   "rank": 4
+  },
+  {
+   "q": "tab sleeping extension",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C09"
+   ],
+   "got": [
+    "C09",
+    "N249",
+    "C23",
+    "N039",
+    "C13",
+    "N186",
+    "N183",
+    "N154",
+    "N141",
+    "C10"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "bot that pings me about new rental listings",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C47"
+   ],
+   "got": [
+    "C47",
+    "N129",
+    "N232",
+    "N085",
+    "N061",
+    "N189",
+    "C59",
+    "C57",
+    "N058",
+    "N173"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "making my resume beat ATS",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C46"
+   ],
+   "got": [
+    "C46",
+    "C08",
+    "N150",
+    "N004",
+    "N183",
+    "C41",
+    "N154",
+    "N060",
+    "C59",
+    "N203"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "village pharmacy deck",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "the github secret leak",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C48"
+   ],
+   "got": [
+    "C70",
+    "C48",
+    "N171",
+    "C05",
+    "N014",
+    "C07",
+    "C11"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "logistics startup PM interview",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C26"
+   ],
+   "got": [
+    "C26",
+    "C65",
+    "C64",
+    "C20",
+    "C25",
+    "C56",
+    "C21",
+    "C33",
+    "N081",
+    "N247"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "try the free service before paying",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C06"
+   ],
+   "got": [
+    "C04",
+    "N080",
+    "C61",
+    "C14",
+    "C06",
+    "C67",
+    "C65",
+    "C17",
+    "C21",
+    "C13"
+   ],
+   "rank": 5
+  },
+  {
+   "q": "global rules for all my apps",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C51"
+   ],
+   "got": [
+    "C51",
+    "N194",
+    "C18",
+    "C17",
+    "N128",
+    "C10",
+    "N097",
+    "C60",
+    "C07",
+    "N198"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "office coffee startup",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C50"
+   ],
+   "got": [
+    "C50",
+    "C64"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "learn english while watching netflix",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C08",
+    "C61"
+   ],
+   "got": [
+    "C08",
+    "C57",
+    "C02",
+    "C10",
+    "C19",
+    "C61",
+    "C11",
+    "C18",
+    "N052",
+    "N210"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "feeder camera saves videos when nothing is there",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C01"
+   ],
+   "got": [
+    "C03",
+    "C01",
+    "C04",
+    "C08",
+    "C11",
+    "C06",
+    "C63",
+    "C70",
+    "C54",
+    "C10"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "choppy time lapse with weird letters",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C02"
+   ],
+   "got": [
+    "C02",
+    "N074",
+    "N190",
+    "C68",
+    "N247",
+    "N241",
+    "N031",
+    "N060",
+    "N218",
+    "N066"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "android app stops working after few hours",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C12"
+   ],
+   "got": [
+    "C12",
+    "N097",
+    "N198",
+    "C07",
+    "C14",
+    "N194",
+    "C17",
+    "N128",
+    "C67",
+    "C16"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "medicine delivery for small villages",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21",
+    "C12",
+    "C59"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "tax invoice for croissants",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C18"
+   ],
+   "got": [
+    "C18",
+    "C54",
+    "C41",
+    "N211",
+    "N054",
+    "N053",
+    "N131",
+    "N058",
+    "N145",
+    "N174"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "message for customers who haven't paid",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C19"
+   ],
+   "got": [
+    "C17",
+    "N247",
+    "N241",
+    "C66",
+    "N031",
+    "N113",
+    "C67",
+    "N069",
+    "N229",
+    "C19"
+   ],
+   "rank": 10
+  },
+  {
+   "q": "EU rule for product data on a QR code",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C20"
+   ],
+   "got": [
+    "C20",
+    "C51",
+    "C26",
+    "C16",
+    "C60",
+    "C18",
+    "C43",
+    "C07",
+    "C21",
+    "N016"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "how many chargers does saragossa need",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C24"
+   ],
+   "got": [
+    "C24",
+    "C05",
+    "N099",
+    "N122",
+    "N153",
+    "N246",
+    "N094",
+    "N035",
+    "C01",
+    "C21"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "cost of equity formula notes",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C27"
+   ],
+   "got": [
+    "C27",
+    "C55",
+    "N226",
+    "N049",
+    "C22",
+    "C06",
+    "C16",
+    "N136",
+    "N047",
+    "N065"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "how a rate cut changes my mortgage",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C30"
+   ],
+   "got": [
+    "C30",
+    "C05",
+    "C63",
+    "C21",
+    "C01",
+    "C32",
+    "N213",
+    "N117",
+    "N125",
+    "N026"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "email asking prof for more time",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C32"
+   ],
+   "got": [
+    "C32",
+    "N074",
+    "N190",
+    "C02",
+    "C55",
+    "C11",
+    "N007",
+    "N220",
+    "C03",
+    "N071"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "new year trip with friends",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C35"
+   ],
+   "got": [
+    "C35",
+    "N009",
+    "N027",
+    "N051",
+    "N086",
+    "N142",
+    "N059",
+    "N040",
+    "N041",
+    "N169"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "photos renamed by date taken",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C45"
+   ],
+   "got": [
+    "C45",
+    "N047",
+    "N156",
+    "N138",
+    "N012",
+    "N238",
+    "C07"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "react api called again and again",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C52"
+   ],
+   "got": [
+    "C52",
+    "N194",
+    "C67",
+    "N128",
+    "C70",
+    "C01",
+    "C12",
+    "C17",
+    "C38",
+    "N005"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "where to put internship stipend",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C54"
+   ],
+   "got": [
+    "N058",
+    "N173",
+    "C26",
+    "C09",
+    "C14",
+    "N218",
+    "N066",
+    "C54",
+    "C33",
+    "C07"
+   ],
+   "rank": 8
+  },
+  {
+   "q": "why are my movie subtitles a few seconds late",
+   "kind": "vague",
+   "split": "test",
+   "relevant": [
+    "C63"
+   ],
+   "got": [
+    "C08",
+    "C63",
+    "C07",
+    "C25",
+    "C01",
+    "N075",
+    "N068",
+    "N030",
+    "N245",
+    "C12"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "how to value a cash burning startup",
+   "kind": "vague",
+   "split": "dev",
+   "relevant": [
+    "C64"
+   ],
+   "got": [
+    "C64",
+    "N247",
+    "N241",
+    "N031"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Assignment 2 - Strategy",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C32"
+   ],
+   "got": [
+    "C32",
+    "N005",
+    "N224",
+    "N016",
+    "N130",
+    "C22",
+    "C55",
+    "N117",
+    "N104",
+    "N237"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "file:horno.db",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C16"
+   ],
+   "got": [
+    "C16"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Inditex_FY24_financials",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C22"
+   ],
+   "got": [
+    "C22"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Resume_Lucia_v7",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C46"
+   ],
+   "got": [
+    "C46"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "manifest.firefox.json",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C61"
+   ],
+   "got": [
+    "C61"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "detect.py",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C01"
+   ],
+   "got": [
+    "C01"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "file:comedero.service",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C04"
+   ],
+   "got": [
+    "C04"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Sales_Q3 final FINAL.xlsx",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C42"
+   ],
+   "got": [
+    "C42",
+    "C21"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Case Brief - Round 1.pdf",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21",
+    "N239",
+    "N084",
+    "N018",
+    "N036",
+    "N099",
+    "N172",
+    "C28",
+    "N067",
+    "N185"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "file:ReminderReceiver.kt",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C12"
+   ],
+   "got": [
+    "C12"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Northwind_Rural_Pharmacy_Final.pptx",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C21"
+   ],
+   "got": [
+    "C21"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "iberdrola.yaml",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C23"
+   ],
+   "got": [
+    "C23"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "IMG_2034",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C45"
+   ],
+   "got": [
+    "C45"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "ai act summary pdf",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C60"
+   ],
+   "got": [
+    "C60",
+    "N043",
+    "N159",
+    "N097",
+    "N198",
+    "C66",
+    "C17",
+    "C37",
+    "C26",
+    "C23"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Offer letter_exchange",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C37"
+   ],
+   "got": [
+    "C37"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "file:rename_by_date.py",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C45"
+   ],
+   "got": [
+    "C45"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Rutalia JD",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C26"
+   ],
+   "got": [
+    "C26"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Valuation lecture notes",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C55"
+   ],
+   "got": [
+    "C55",
+    "C27",
+    "N226",
+    "C22",
+    "N049"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Bar Paco - Sep 2026.pdf",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C66"
+   ],
+   "got": [
+    "C66",
+    "C16",
+    "C17",
+    "N000",
+    "N148",
+    "C59",
+    "C08",
+    "C18",
+    "C26"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "settings.html",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C70"
+   ],
+   "got": [
+    "C70"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Dashboard.jsx",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C52"
+   ],
+   "got": [
+    "C52"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "build_mac.sh",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C07"
+   ],
+   "got": [
+    "C07"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "Rejection email",
+   "kind": "file",
+   "split": "dev",
+   "relevant": [
+    "C11"
+   ],
+   "got": [
+    "C11",
+    "N007",
+    "N220",
+    "C32"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "sensors.json",
+   "kind": "file",
+   "split": "test",
+   "relevant": [
+    "C14"
+   ],
+   "got": [
+    "C14"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "my first flask app",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C58"
+   ],
+   "got": [
+    "C58",
+    "N194",
+    "N128",
+    "C17",
+    "N056",
+    "N136",
+    "N188",
+    "C10",
+    "N070",
+    "C44"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "list comprehension",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C57"
+   ],
+   "got": [
+    "C57",
+    "C47",
+    "N085",
+    "N061",
+    "N189",
+    "C59"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "master admission interview",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C56"
+   ],
+   "got": [
+    "C56",
+    "C55",
+    "C26",
+    "C25",
+    "C65",
+    "C20",
+    "C27",
+    "C22"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "essay topic AI teachers",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C56"
+   ],
+   "got": [
+    "C56",
+    "N226",
+    "N141",
+    "N200",
+    "N049"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "ai act summary for debate",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C60"
+   ],
+   "got": [
+    "C60",
+    "N097",
+    "N198",
+    "C17",
+    "C18"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "gastos csv cli",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C59"
+   ],
+   "got": [
+    "C59",
+    "N163",
+    "N079",
+    "C66",
+    "C01"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "TemplateNotFound",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C58"
+   ],
+   "got": [
+    "C58"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "portfolio website vercel",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C43"
+   ],
+   "got": [
+    "C43",
+    "C61"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "first claude code session expense tracker",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C59"
+   ],
+   "got": [
+    "C51",
+    "N196",
+    "N132",
+    "C05",
+    "C44",
+    "C16",
+    "C20",
+    "N136",
+    "N070",
+    "N188"
+   ],
+   "rank": null
+  },
+  {
+   "q": "dictionary comprehension python",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C57"
+   ],
+   "got": [
+    "C57",
+    "N118",
+    "N005",
+    "C23",
+    "N063",
+    "C59",
+    "N016",
+    "C66",
+    "C07",
+    "C47"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "cheap bluetooth thermometers",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C15"
+   ],
+   "got": [
+    "C14",
+    "C15"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "undo git push api key",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C48"
+   ],
+   "got": [
+    "C48",
+    "C70",
+    "N171",
+    "C67",
+    "C24",
+    "C46",
+    "C07",
+    "N014",
+    "C60",
+    "C52"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "ai act fines 35 million",
+   "kind": "old",
+   "split": "dev",
+   "relevant": [
+    "C60"
+   ],
+   "got": [
+    "C60",
+    "N097",
+    "N198",
+    "C18"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "python basics loops list",
+   "kind": "old",
+   "split": "test",
+   "relevant": [
+    "C57"
+   ],
+   "got": [
+    "C57",
+    "C59",
+    "C47",
+    "C01",
+    "C16",
+    "N085",
+    "N061",
+    "N189",
+    "N118",
+    "C07"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"data carrier\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C20"
+   ],
+   "got": [
+    "C20"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"terminal growth\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C22",
+    "C23"
+   ],
+   "got": [
+    "C23",
+    "C22"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"empty feeder\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C01",
+    "C03"
+   ],
+   "got": [
+    "C01",
+    "C03"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"Purple Potassium\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C11"
+   ],
+   "got": [
+    "C11"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"Little's law\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C29"
+   ],
+   "got": [
+    "C29"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"minimum number of transactions\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C44"
+   ],
+   "got": [
+    "C44"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"falta Paco\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C17"
+   ],
+   "got": [
+    "C17"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"hub.challenge\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C17"
+   ],
+   "got": [
+    "C17"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"service data\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C14"
+   ],
+   "got": [
+    "C14"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"kg/ud\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C16"
+   ],
+   "got": [
+    "C16"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"window function\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C16"
+   ],
+   "got": [
+    "C16"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"Passo Giau\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C36"
+   ],
+   "got": [
+    "C36"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"quick commerce\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C32"
+   ],
+   "got": [
+    "C64",
+    "C32"
+   ],
+   "rank": 2
+  },
+  {
+   "q": "\"review date\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C30"
+   ],
+   "got": [
+    "C30"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"frame rate mismatch\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C63"
+   ],
+   "got": [
+    "C63"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"Credential Manager\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C70"
+   ],
+   "got": [
+    "C70"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"EV/GMV\"",
+   "kind": "phrase",
+   "split": "dev",
+   "relevant": [
+    "C64"
+   ],
+   "got": [
+    "C64"
+   ],
+   "rank": 1
+  },
+  {
+   "q": "\"quick pay\"",
+   "kind": "phrase",
+   "split": "test",
+   "relevant": [
+    "C65"
+   ],
+   "got": [
+    "C65"
+   ],
+   "rank": 1
+  }
+ ]
+}
