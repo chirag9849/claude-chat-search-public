@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.5 (2026-12-03)
+
+A fix so the tests and the web server start on Python 3.10 again.
+
+- Tests and code now run on Python 3.10 again. One log line in the web server used a form that only Python 3.12 accepts. Search results are unchanged.
+
 ## v0.1.4 (2026-12-03)
 
 Better recall for half-remembered words, and a clearer resume line on Windows.

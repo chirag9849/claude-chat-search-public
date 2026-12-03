@@ -35,6 +35,7 @@ LOOPBACK_NAMES = {"localhost", "127.0.0.1", "::1", "[::1]"}
 DEFAULT_PORT = 8740
 PORT_TRIES = 11  # the requested port plus the next 10
 MAX_LIMIT = 200
+_CONTROL_CHARS = re.compile(r'[\x00-\x1f\x7f-\x9f]')
 _QUIET_ERRORS = (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError)
 
 
@@ -86,7 +87,8 @@ class App:
             self.log_lines.append(line)
         try:
             # The console line names export files and chat ids from disk: no control characters there.
-            print(f"[index] {re.sub(r'[\x00-\x1f\x7f-\x9f]', ' ', str(msg))}", flush=True)
+            clean = _CONTROL_CHARS.sub(' ', str(msg))
+            print(f"[index] {clean}", flush=True)
         except Exception:
             pass
 
