@@ -291,6 +291,9 @@ def search_chats(query: str, mode: str = "auto", source: Optional[str] = None, a
         return f"Unknown mode {mode!r}. Use one of: {', '.join(MODES)}."
     limit = max(1, min(int(limit or 10), 50))
     notes = []
+    if mode == "meaning" and semantic.available() and not semantic.enabled():
+        notes.append("Meaning search is switched off by its setting; falling back to keyword search.")
+        mode = "auto"
     if mode == "meaning" and not semantic.available():
         notes.append("Meaning search is not installed (pip install -e \".[semantic]\" in the folder you cloned); "
                      "falling back to keyword search.")
@@ -550,7 +553,7 @@ def index_status() -> str:
     store = _get_store()
     with _lock:
         s = store.stats()
-    sem = semantic.available()
+    sem = semantic.enabled()
     lines = [
         f"chats: {s['conversations']}",
         "by source: " + (", ".join(f"{SOURCE_LABEL.get(k, k)} {v}" for k, v in sorted(s["by_source"].items())) or "none"),
@@ -560,7 +563,7 @@ def index_status() -> str:
         f"oldest chat: {_q(s['oldest'], 40) or '-'}",
         f"newest activity: {_q(s['newest'], 40) or '-'}",
         f"last indexed: {_q(s['last_indexed'], 40) or 'never'}",
-        f"meaning search: {'installed' if sem else 'not installed'}"
+        f"meaning search: {'installed' if sem else 'switched off' if semantic.available() else 'not installed'}"
         + (f", {s['embedded_chunks']} chunks embedded" if sem else ""),
         f"index file: {s['db_path']}",
     ]
@@ -591,8 +594,10 @@ def refresh_index() -> str:
             # Belt and braces: anything that still prints goes to stderr, never into the protocol stream.
             with contextlib.redirect_stdout(sys.stderr):
                 indexer.run(writer, log=log)
-                if semantic.available():
+                if semantic.enabled():
                     semantic.update(writer, log=log)
+                elif semantic.setting() == "off":
+                    log("Meaning search is switched off by its setting.")
                 else:
                     log('Meaning search not installed (pip install -e ".[semantic]" in the folder you cloned).')
             s = writer.stats()

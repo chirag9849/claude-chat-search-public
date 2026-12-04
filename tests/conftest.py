@@ -130,6 +130,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
+    monkeypatch.delenv("CHATSEARCH_MEANING", raising=False)  # the meaning switch: tests start at its default
     # Share one embedding-model download across tests instead of one per temp home.
     import os
     import tempfile

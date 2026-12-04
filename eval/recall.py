@@ -10,7 +10,9 @@ Builds the corpus from `eval.recall_corpus` (fixed seed) in a temp folder, index
 the real indexer, then runs every query through the library `search()`, the web API
 (`App.api_search`) and the MCP tool (`search_chats`, ids read back from its text answer).
 Reports recall@1/3/10 and MRR@10 per query class, latency per query, index build time and
-index size. Offline: no network, no model calls (meaning search stays off).
+index size. Offline: no network, no model calls (meaning search stays off), unless --semantic:
+then the meaning index is built after the word index (fastembed and its model must be on the PC;
+FASTEMBED_CACHE_PATH points at a model folder) and its build time and size are reported too.
 """
 
 from __future__ import annotations
@@ -52,7 +54,7 @@ def _dir_size(path: Path) -> int:
 
 
 def run(chats: int = 400, core: int = 400, per_class: int = 24, entry_points=ENTRY_POINTS,
-        root: Optional[Path] = None, log=lambda m: None, repeat: int = 1) -> dict:
+        root: Optional[Path] = None, log=lambda m: None, repeat: int = 1, semantic: bool = False) -> dict:
     tmp_ctx = None
     if root is None:
         tmp_ctx = tempfile.TemporaryDirectory(prefix="chatsearch-recall-")
@@ -78,6 +80,18 @@ def run(chats: int = 400, core: int = 400, per_class: int = 24, entry_points=ENT
         indexer.run(store, claude_code_roots=[home / ".claude" / "projects"], log=log)
         t_index = time.perf_counter() - t0
         store.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        size_words = _dir_size(store.path.parent)
+        t_sem = None
+        if semantic:
+            from chatsearch import semantic as sem
+            if not sem.available():
+                raise SystemExit("--semantic needs fastembed and numpy: pip install -e \".[semantic]\"")
+            sem._model(sem.DEFAULT_MODEL)  # load (or download) the model before the clock starts
+            t0 = time.perf_counter()
+            if not sem.update(store, log=log):
+                raise SystemExit("--semantic: the embedding model could not be loaded")
+            t_sem = time.perf_counter() - t0
+            store.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         stats = store.stats()
         size = _dir_size(store.path.parent)
 
@@ -133,6 +147,11 @@ def run(chats: int = 400, core: int = 400, per_class: int = 24, entry_points=ENT
                "indexed": {k: stats.get(k) for k in ("conversations", "messages", "files") if k in stats},
                "corpus_seconds": round(t_corpus, 1), "index_seconds": round(t_index, 2),
                "index_mb": round(size / 1e6, 1), "entry_points": {}, "rows": rows}
+        if semantic:
+            n_chunks = stats.get("embedded_chunks") or 0
+            out["meaning"] = {"seconds": round(t_sem, 1), "chunks": n_chunks,
+                              "mb_added": round((size - size_words) / 1e6, 1),
+                              "seconds_per_1000_messages": round(1000 * t_sem / max(1, stats.get("messages") or 1), 1)}
         for ep in entry_points:
             out["entry_points"][ep] = {
                 "overall": _metrics([r[ep] for r in rows]),
@@ -171,6 +190,10 @@ def report(out: dict, ep: str = "library") -> str:
             o = out["entry_points"][other]
             lines.append(f"{other}: r@1 {o['overall']['r1']} r@3 {o['overall']['r3']} r@10 {o['overall']['r10']} "
                          f"MRR {o['overall']['mrr']}, p50 {o['latency_ms']['p50']} ms, p95 {o['latency_ms']['p95']} ms")
+    if "meaning" in out:
+        m2 = out["meaning"]
+        lines.append(f"meaning index: {m2['chunks']} chunks in {m2['seconds']} s "
+                     f"({m2['seconds_per_1000_messages']} s per 1,000 messages), +{m2['mb_added']} MB")
     if "disagree" in out:
         lines.append(f"entry points disagree on {len(out['disagree'])} queries" +
                      (f": {out['disagree'][:10]}" if out["disagree"] else ""))
@@ -184,10 +207,12 @@ def main(argv=None) -> int:
     ap.add_argument("--only", choices=ENTRY_POINTS)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--repeat", type=int, default=1, help="time each query N times and keep the fastest")
+    ap.add_argument("--semantic", action="store_true", help="also build and use meaning search (needs fastembed)")
     ap.add_argument("--misses", action="store_true", help="list the queries the library ranks below 3")
     a = ap.parse_args(argv)
     eps = (a.only,) if a.only else ENTRY_POINTS
-    out = run(chats=a.chats, per_class=a.per_class, entry_points=eps, repeat=a.repeat)
+    out = run(chats=a.chats, per_class=a.per_class, entry_points=eps, repeat=a.repeat,
+              semantic=a.semantic)
     print(report(out, eps[0]))
     if a.misses:
         for r in out["rows"]:

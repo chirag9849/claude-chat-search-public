@@ -1,7 +1,9 @@
 """One damaged meaning vector must not break meaning search for the rest (numpy only, no model needed)."""
 import logging
 
-import numpy as np
+import pytest
+
+np = pytest.importorskip("numpy")  # a keyword-only install (pip install -e ".[dev]") skips this file
 
 from chatsearch import semantic
 

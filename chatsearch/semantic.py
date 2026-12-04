@@ -13,6 +13,7 @@ Install with:  pip install -e ".[semantic]" in the folder you cloned
 
 from __future__ import annotations
 
+import os
 import threading
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -45,6 +46,35 @@ def available() -> bool:
         return True
     except ImportError:
         return False
+
+
+SETTINGS = ("auto", "on", "off")
+
+
+def setting() -> str:
+    """The one switch for meaning search: "auto" (the default: on when fastembed is installed), "on" or "off".
+
+    Read from the environment variable CHATSEARCH_MEANING, else from "meaning" in config.json in the data
+    folder (`chatsearch meaning on|off|auto` writes it). "off" keeps meaning search out of indexing and
+    searching; vectors already stored stay on disk and are used again when it is switched back on.
+    """
+    env = (os.environ.get("CHATSEARCH_MEANING") or "").strip().lower()
+    if env in SETTINGS:
+        return env
+    try:
+        from chatsearch import indexer
+
+        val = indexer.load_config().get("meaning")
+    except Exception:  # unreadable config: behave as before the setting existed
+        val = None
+    if isinstance(val, bool):
+        return "on" if val else "off"
+    return val.strip().lower() if isinstance(val, str) and val.strip().lower() in SETTINGS else "auto"
+
+
+def enabled() -> bool:
+    """Meaning search runs: the package is installed and the setting is not "off"."""
+    return setting() != "off" and available()
 
 
 def _model(name: str):

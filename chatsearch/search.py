@@ -5,7 +5,8 @@ Five signals, each producing a ranked list of chats:
     title    - query words found in the chat title
     project  - query words found in the project or folder name the chat belongs to
     file     - query words found in names of files the chat uploaded, created, edited or mentioned
-    meaning  - semantic similarity from local embeddings (if installed and built)
+    meaning  - semantic similarity from local embeddings (if installed, built and not switched off);
+               when every query word was found together it only breaks ties (MEANING_GATE)
 The lists are merged with Reciprocal Rank Fusion (RRF): each chat gets
 sum(weight * quality / (60 + rank)) over the lists it appears in, where quality (0-1) says how
 completely the query matched in that list (all words as whole words = 1). RRF rewards chats
@@ -47,6 +48,11 @@ KW_CONV = True  # when no message has all the words, score chats by word coverag
 RECENCY_TIEBREAK = True  # equal scores: newer chat first (recency never outweighs a better match)
 FILE_QUERY_MEANING = 0.25  # meaning weight when the query looks like a file name
 GRADED = True  # scale each list's RRF contribution by match quality
+# Meaning fills in where the words fail. When every query word was found together (one message has them all,
+# or a title, project or file name matches them all), the meaning list only breaks ties: its weight is scaled
+# by MEANING_GATE. 1.0 = off (the old fusion). Chosen on eval/recall.py with meaning on (4 Dec 2026): at full
+# weight the meaning list took first place from the right chat on 1 in 6 exact-word queries.
+MEANING_GATE = 0.25
 # All the words in one message: when only a few chats have a message with every query word, that is strong
 # evidence, so those chats get one more list ("together"). Its quality falls as more chats share the words,
 # so common word pairs ("dcf model") barely move. Without it, a chat matching half the query in its title
@@ -605,7 +611,7 @@ def _search(store: Store, q: Query, mode: str, sources: Optional[List[str]], aft
         return {"results": rows, "total": total, "modes_used": ["recent"], "query": q.__dict__, "corrections": {},
                 "notices": notices}
 
-    sem_ready = bool(q.text) and semantic.available() \
+    sem_ready = bool(q.text) and semantic.enabled() \
         and store.db.execute("SELECT 1 FROM chunks LIMIT 1").fetchone() is not None
     if mode == "meaning" and not sem_ready:
         mode = "auto"  # meaning search not installed or not built yet: fall back to keywords
@@ -668,6 +674,10 @@ def _search(store: Store, q: Query, mode: str, sources: Optional[List[str]], aft
         "meaning": ({k: v["score"] for k, v in se.items()}, {}),
         "together": (together, together_q),
     }
+    # Every query word found together somewhere (see MEANING_GATE).
+    words_found = any(v.get("strict") for v in kw.values()) or any(
+        q_ >= 0.999 for q_ in list(kw_quality.values()) + list(ti.values()) + list(pr.values())
+        + [v["quality"] for v in fi.values()])
     recency: Dict[str, str] = {}
     if RECENCY_TIEBREAK:
         ids = {cid for scores, _ in lists.values() for cid in scores}
@@ -680,6 +690,8 @@ def _search(store: Store, q: Query, mode: str, sources: Optional[List[str]], aft
         if name == "meaning" and (_looks_like_file_name(q) or _has_quoted_phrase(q)):
             # "Q3 deck.pptx" or "exact words" are things to find, not ideas: meaning only breaks ties
             weight *= FILE_QUERY_MEANING
+        elif name == "meaning" and words_found:
+            weight *= MEANING_GATE
         if weight <= 0:
             continue
         for cid, rank in _rank(scores, recency).items():

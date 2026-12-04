@@ -589,7 +589,9 @@ footer {
     const st = state.stats;
     let h = "";
     if (state.mode === "meaning" && q.value.trim()) {
-      if (st && st.semantic_installed === false) {
+      if (st && st.semantic_installed && st.semantic_on === false) {
+        h = 'Meaning search is switched off, so these are keyword results. <code>chatsearch meaning on</code> turns it back on.';
+      } else if (st && st.semantic_installed === false) {
         h = 'Meaning search is off, so these are keyword results. Turn it on with <code>pip install -e ".[semantic]"</code> in the folder you cloned, then restart <code>chatsearch serve</code>.';
       } else if (st && !st.embedded_chunks) {
         h = (st.status && st.status.indexing) ? "The meaning index is still being built, so these are keyword results for now."
@@ -963,7 +965,8 @@ footer {
       if (n) n.textContent = bs[b.dataset.src] ? num(bs[b.dataset.src]) : "";
     });
     const sem = $("#sem");
-    if (s.semantic_installed) sem.innerHTML = 'Meaning search: <span class="on">on</span>';
+    if (s.semantic_installed && s.semantic_on === false) sem.innerHTML = 'Meaning search: <span class="off">off</span> (switched off: <code>chatsearch meaning on</code>)';
+    else if (s.semantic_installed) sem.innerHTML = 'Meaning search: <span class="on">on</span>';
     else sem.innerHTML = 'Meaning search: <span class="off">off</span> — <code>pip install -e ".[semantic]"</code> in the folder you cloned';
     const st = s.status || {};
     const ind = $("#indexed");

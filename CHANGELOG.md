@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.1.6 (2026-12-04)
+
+One switch for meaning search, meaning search that no longer pushes an exact match down, and a word map export.
+
+- Meaning search has one switch: `chatsearch meaning on`, `off` or `auto` (the default: on when it is installed). `chatsearch meaning` shows the setting, and the environment variable `CHATSEARCH_MEANING` overrides it for one shell. Off keeps the vectors already built; without the meaning-search package, search is exactly the keyword search, as before.
+- When all your words were found together (in one message, or in a title, project or file name), the meaning list counts at a quarter of its weight, so it only breaks ties. Before, it took first place from the right chat on about 1 in 6 exact-word queries in the benchmark. Searches whose words are not found are unchanged.
+- The search page, `chatsearch stats` and the MCP tools say when meaning search is switched off, and fall back to keyword search.
+- New: `python -m chatsearch.chatmap` writes `chat_map.json` next to the index, a word map for drawing your chats (words, their weights, how many chats use them, which words go together). It holds no message text, titles, ids, file or project names; words from fewer than 3 chats, numbers, keys, address parts and names are left out, and you can block more words in `chat_map_block.txt`. `CHATSEARCH_CHATMAP=off` turns it off. No viewer ships with it.
+- The recall benchmark can include meaning search (`python -m eval.recall --semantic`) and reports its build time and size.
+- The test file for damaged meaning vectors is skipped on a keyword-only install instead of failing to load.
+
 ## v0.1.5 (2026-12-03)
 
 A fix so the tests and the web server start on Python 3.10 again.

@@ -134,8 +134,10 @@ class App:
             writer = Store(self.db_path)
             try:
                 indexer.run(writer, log=self.log)
-                if semantic.available():
+                if semantic.enabled():
                     semantic.update(writer, log=self.log)
+                elif semantic.setting() == "off":
+                    self.log("Meaning search is switched off (chatsearch meaning on turns it back on).")
                 else:
                     self.log('Meaning search is off (pip install -e ".[semantic]" in the folder you cloned to turn it on).')
             finally:
@@ -177,7 +179,7 @@ class App:
         with self.lock:
             s = self.store.stats()
         status, log = self.status_snapshot()
-        s.update(semantic_installed=semantic.available(), status=status, log=log, refresh_minutes=self.refresh_minutes)
+        s.update(semantic_installed=semantic.available(), semantic_on=semantic.enabled(), status=status, log=log, refresh_minutes=self.refresh_minutes)
         return s
 
 

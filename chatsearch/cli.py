@@ -78,6 +78,8 @@ def cmd_index(args) -> None:
     indexer.run(store, exports=exports, scan_downloads=not args.no_downloads, log=lambda line: print(_t(line)))
     if args.no_semantic:
         pass
+    elif semantic.setting() == "off":
+        print("Meaning search is switched off (chatsearch meaning on turns it back on).")
     elif semantic.available():
         semantic.update(store, model_name=args.model or semantic.DEFAULT_MODEL)
     else:
@@ -113,7 +115,7 @@ def cmd_add_export(args) -> None:
     indexer.add_export(p)
     store = Store()
     indexer.index_export(store, p)
-    if semantic.available() and not args.no_semantic:
+    if semantic.enabled() and not args.no_semantic:
         semantic.update(store)
     print("Saved. This export will be re-read on every `chatsearch index`.")
 
@@ -203,7 +205,24 @@ def cmd_stats(args) -> None:
         if isinstance(v, dict):
             v = ", ".join(f"{names.get(a, a)} {b}" for a, b in v.items()) or "none"
         print(f"{k:>16}: {_t(v)}")
-    print(f"{'meaning search':>16}: {'installed' if semantic.available() else 'not installed'}")
+    state = "installed" if semantic.available() else "not installed"
+    print(f"{'meaning search':>16}: {state}, setting {semantic.setting()}")
+
+
+def cmd_meaning(args) -> None:
+    """Show or change the one switch for meaning search (config.json "meaning")."""
+    if args.value:
+        cfg = indexer.load_config()
+        cfg["meaning"] = args.value
+        indexer.save_config(cfg)
+    env = (os.environ.get("CHATSEARCH_MEANING") or "").strip().lower()
+    print(f"Meaning search setting: {semantic.setting()}" + (" (from CHATSEARCH_MEANING)" if env in semantic.SETTINGS else ""))
+    if semantic.enabled():
+        print("Meaning search is on. It is used from the next search; `chatsearch index` embeds any chats not done yet.")
+    elif semantic.setting() == "off":
+        print("Meaning search is off: words, titles, projects and file names only. Stored vectors are kept.")
+    else:
+        print('Meaning search is not installed. To add it: pip install -e ".[semantic]" in the folder you cloned.')
 
 
 # The search page's port: the same as chatsearch.web.server.DEFAULT_PORT (kept here so the CLI starts without
@@ -388,6 +407,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("shortcut", help="Put a Chat Search icon on the desktop")
     s.set_defaults(func=cmd_shortcut)
+
+    s = sub.add_parser("meaning", help="Show or set meaning search: on, off, or auto (on when installed)")
+    s.add_argument("value", nargs="?", choices=list(semantic.SETTINGS))
+    s.set_defaults(func=cmd_meaning)
 
     s = sub.add_parser("stats", help="Show what is indexed")
     s.set_defaults(func=cmd_stats)
